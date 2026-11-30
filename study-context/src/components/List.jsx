@@ -1,10 +1,10 @@
 import "./List.css";
 import TodoItem from "./TodoItem";
 import { useState, useMemo, useContext } from "react";
-import { TodoContext } from "../App";
+import { TodoStateContext } from "../App";
 
 const List = () => {
-  const {todos} = useContext(TodoContext);
+  const todos = useContext(TodoStateContext); // 하나의 state만 저장햇기 때문에 구조 분해 할당x
 
   const [search, setSearch] = useState("");
 

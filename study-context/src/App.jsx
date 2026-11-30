@@ -5,6 +5,7 @@ import {
   useReducer,
   useCallback,
   createContext,
+  useMemo,
 } from "react";
 import Header from "./components/Header";
 import Editor from "./components/Editor";
@@ -46,12 +47,11 @@ function reducer(state, action) {
   }
 }
 
-// Context 객체 생성
-// 리렌더링마다 생성하는 것은 불필요하므로 컴포넌트 밖에 선언.
-// Context 객체의 프로퍼티 중 데이터 공급 수단인 Provider만 알고 있으면 된다.
-// Provider는 컴포넌트다.
-export const TodoContext = createContext();
-console.log(TodoContext);
+// 하위 컴포넌트들의 불필요한 리렌더링 방지
+// 객체 자체가 새로 생성됨에 따라 memo가 소용없어지는 문제 해결 방안)
+// --> context를 두 개로 나눠 관리
+export const TodoStateContext = createContext(); // 변경될 수 있는 값 모음
+export const TodoDispatchContext = createContext(); // 변경되지 않는 값 모음
 
 function App() {
   const [todos, dispatch] = useReducer(reducer, mockData);
@@ -96,21 +96,24 @@ function App() {
     });
   }, []);
 
+  // 변하지 않을 데이터 객체는 메모이제이션해서 app 리렌더링시 참조값 새로 생성되지 않게
+  const memoizedDispatch = useMemo(() => {
+    return {
+      onCreate,
+      onUpdate,
+      onDelete,
+    };
+  }, []);
+
   return (
     <div className="App">
       <Header />
-      {/* Provider 컴포넌트 아래에 있는 컴포넌트들은 Provider를 통해 TodoContext를 import만 하면 데이터를 전달받을 수 있다. */}
-      <TodoContext.Provider
-        value={{ /* value props로 부모로부터 데이터 전달받음 */ 
-          todos,
-          onCreate,
-          onUpdate,
-          onDelete,
-        }}
-      >
-        <Editor />
-        <List />
-      </TodoContext.Provider>
+      <TodoStateContext.Provider value={todos}>
+        <TodoDispatchContext.Provider value={memoizedDispatch}>
+          <Editor />
+          <List />
+        </TodoDispatchContext.Provider>
+      </TodoStateContext.Provider>
     </div>
   );
 }

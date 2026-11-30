@@ -1,10 +1,10 @@
 import "./Editor.css";
 import { useState, useRef, useContext } from "react";
-import { TodoContext } from "../App"; // TodoContext에 담은 데이터들 전달받기
+import { TodoDispatchContext } from "../App"; 
 
 const Editor = () => {
   // context객체에 있는 데이터 중 필요한 데이터만 구조 분해 할당으로 받아서 사용하기
-  const { onCreate } = useContext(TodoContext);
+  const { onCreate } = useContext(TodoDispatchContext);
 
   const [content, setContent] = useState("");
   const contentRef = useRef();
