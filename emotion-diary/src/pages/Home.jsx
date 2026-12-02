@@ -1,11 +1,19 @@
-import { useSearchParams } from "react-router-dom";
+import Header from "../components/Header";
+import Button from "../components/Button";
+import DiaryList from "../components/DiaryList";
 
 const Home = () => {
-  const [params, setParams] = useSearchParams();
-  // url에 /?value=hello 붙여보면 hello 출력됨
-  // console.log(params.get("value"));
+  return (
+    <div>
+      <Header
+        title={"2024년 2월"}
+        leftChild={<Button text={"<"} />}
+        rightChild={<Button text={">"} />}
+      />
 
-  return <div>Home</div>;
+      <DiaryList />
+    </div>
+  );
 };
 
 export default Home;
