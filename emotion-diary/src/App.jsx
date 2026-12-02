@@ -4,6 +4,8 @@ import Home from "./pages/Home";
 import Diary from "./pages/Diary";
 import New from "./pages/New";
 import Notfound from "./pages/Notfound";
+import Button from "./components/Button";
+import Header from "./components/Header";
 
 import { getEmotionImage } from "./util/get-emotion-image";
 
@@ -19,39 +21,35 @@ function App() {
 
   return (
     <>
-      <div>
-        {/* <div>
-          이미지 렌더링 - 방법1. 이미지를 pubilc 폴더 안에 넣고 경로를 통해 불러오기
-          pubilc폴더 안 파일은 public생략하고 /파일명 만 쓰면 된다.
-          <img src={"/emotion1.png"} />
-          <img src={"/emotion2.png"} />
-          <img src={"/emotion3.png"} />
-          <img src={"/emotion4.png"} />
-          <img src={"/emotion5.png"} />
-        </div> */}
+      <Header
+        title={"Header"}
+        leftChild={<Button text={"Left"} />}
+        rightChild={<Button text={"Right"} />}
+      />
 
-        <div>
-          {/* 이미지 렌더링 - 방법2. 이미지를 assets 폴더 안에 넣고 import해서 불러오기 */}
-          <img src={getEmotionImage(1)} />
-          <img src={getEmotionImage(2)} />
-          <img src={getEmotionImage(3)} />
-          <img src={getEmotionImage(4)} />
-          <img src={getEmotionImage(5)} />
-        </div>
+      <Button
+        text={"123"}
+        // type={"DEFALUT"} // undefined가 들어감
+        onClick={() => {
+          console.log("버튼 클릭");
+        }}
+      />
 
-        {/* 클라이언트 사이드 렌더링 - 변경이 필요한 부분만 렌더링, 쾌적*/}
-        {/* React에서는 a태그 대신 Link 컴포넌트 사용해서 페이지 이동 권장됨 */}
-        <Link to={"/"}>Home</Link>
-        <Link to={"/new"}>New</Link>
-        <Link to={"/diary"}>Diary</Link>
+      <Button
+        text={"123"}
+        type={"POSITIVE"}
+        onClick={() => {
+          console.log("버튼 클릭");
+        }}
+      />
 
-        {/* 서버 사이드 렌더링 - 전부 다시 렌더링, 깜빡임 */}
-        <a href="/">Home</a>
-        <a href="/new">New</a>
-        <a href="/diary">Diary</a>
-      </div>
-
-      <button onClick={onClickButton}>New 페이지로 이동</button>
+      <Button
+        text={"123"}
+        type={"NEGATIVE"}
+        onClick={() => {
+          console.log("버튼 클릭");
+        }}
+      />
 
       <Routes>
         <Route path="/" element={<Home />} />
