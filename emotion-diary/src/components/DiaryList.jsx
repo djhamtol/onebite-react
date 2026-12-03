@@ -4,6 +4,8 @@ import DiaryItem from "./DiaryItem";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
+// data props는 월별 필터링된 일기 데이터
+// DiaryList 컴포넌트에서 이 데이터를 정렬까지 시켜 DiaryItem한테 넘겨줌
 const DiaryList = ({ data }) => {
   const nav = useNavigate();
 

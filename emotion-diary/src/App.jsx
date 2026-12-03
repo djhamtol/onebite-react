@@ -48,8 +48,10 @@ export const DiaryStateContext = createContext();
 export const DiaryDispatchContext = createContext();
 
 function App() {
+  // data state (일기 데이터)를 왜 app.jsx에 생성하냐?
+  // --> 일기 데이터는 모든 페이지에서 사용해야 하기 때문에 최상위 부모에서 선언하고 데이터를 전달해주어야 한다.
   const [data, dispatch] = useReducer(reducer, mockData);
-  const idRef = useRef(3);
+  const idRef = useRef(3);  // data에 넣을 id
 
   // 새로운 일기 추가
   const onCreate = (createdDate, emotionId, content) => {

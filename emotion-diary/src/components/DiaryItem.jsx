@@ -3,9 +3,10 @@ import Button from "./Button";
 import "./DiaryItem.css";
 import { useNavigate } from "react-router-dom";
 
+// 월별 일기 데이터 필터링(Home에서 구현) + 정렬(DiaryList에서 구현)된 최종 일기 데이터를 DiaryItem에서 실제 렌더링
 const DiaryItem = ({ id, emotionId, createdDate, content }) => {
   const nav = useNavigate();
-  
+
   return (
     <div className="DiaryItem">
       <div
