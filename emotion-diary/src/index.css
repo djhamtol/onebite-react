@@ -1,12 +1,18 @@
 @font-face {
     font-family: "NanumPenScript";
-    src: url("/NanumPenScript-Regular.ttf"); /* pubilc폴더 안 파일은 public생략하고 /파일명 만 쓰면 된다. */
+    src: url("/NanumPenScript-Regular.ttf");
+    /* pubilc폴더 안 파일은 public생략하고 /파일명 만 쓰면 된다. */
 }
 
-html, body {
+html,
+body {
     margin: 0px;
     width: 100%;
     background-color: rgb(246 246 246);
+}
+
+body {
+    display: flex;
 }
 
 #root {
