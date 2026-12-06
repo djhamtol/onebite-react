@@ -21,6 +21,7 @@ export default defineConfig([
       'no-unused-vars': 'off', // 선언만 하고 사용은 하지 않은 변수 알림
       'react/prop-types': 'off', // prop 타입 명시 알림
       'react-refresh/only-export-components': 'off',
+      "react-hooks/set-state-in-effect": "off",
     },
   },
 ])

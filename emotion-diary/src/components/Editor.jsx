@@ -1,7 +1,7 @@
 import "./Editor.css";
 import EmotionItem from "./EmotionItem";
 import Button from "./Button.jsx";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const emotionList = [
@@ -43,7 +43,7 @@ const getStringedDate = (targetDate) => {
   return `${year}-${month}-${date}`;
 };
 
-const Editor = ({ onSubmit }) => {
+const Editor = ({ initData, onSubmit }) => {
   const [input, setInput] = useState({
     createdDate: new Date(),
     emotionId: 3,
@@ -51,6 +51,17 @@ const Editor = ({ onSubmit }) => {
   });
 
   const nav = useNavigate();
+
+  // 일기 수정 화면에서는 그 일기의 내용이 세팅 되어 있어야 하므로
+  // 초기 데이터 세팅
+  useEffect(() => {
+    if (initData) {
+      setInput({
+        ...initData,
+        createdDate: new Date(Number(initData.createdDate)),
+      });
+    }
+  }, [initData]);
 
   const onChangeInput = (e) => {
     console.log(e.target.name); // 어떤 요소에 입력이 들어온건지
@@ -120,12 +131,12 @@ const Editor = ({ onSubmit }) => {
       <section className="button_section">
         <Button onClick={() => nav(-1)} text={"취소하기"} />
         <Button
-            // App.jsx에서 선언한 onCreate를 바로 가져와 작성완료 버튼 클릭시 새 일기 데이터를 생성하면 된다고 생각할 수 있지만
-            // Editor 컴포넌트는 New 페이지에서만 쓰는 게 아니라 Edit 페이지에서도 써야 된다.
-            // New 페이지에서의 작성 완료 버튼은 Create가 맞지만 Edit 페이지에서의 작성 완료 버튼은 Update 역할을 해야 한다.
-            // 그러므로 Editor 컴포넌트에서는 매개체 역할을 하는 새 함수 onClickSubmitButton를 만들어
-            // New 페이지에서는 onClickSubmitButton을 onCreate와 연결하고 
-            // Edit 페이지에서는 onClickSubmitButton을 onUpdate와 연결 시켜 다른 역할을 하도록 한다.
+          // App.jsx에서 선언한 onCreate를 바로 가져와 작성완료 버튼 클릭시 새 일기 데이터를 생성하면 된다고 생각할 수 있지만
+          // Editor 컴포넌트는 New 페이지에서만 쓰는 게 아니라 Edit 페이지에서도 써야 된다.
+          // New 페이지에서의 작성 완료 버튼은 Create가 맞지만 Edit 페이지에서의 작성 완료 버튼은 Update 역할을 해야 한다.
+          // 그러므로 Editor 컴포넌트에서는 매개체 역할을 하는 새 함수 onClickSubmitButton를 만들어
+          // New 페이지에서는 onClickSubmitButton을 onCreate와 연결하고
+          // Edit 페이지에서는 onClickSubmitButton을 onUpdate와 연결 시켜 다른 역할을 하도록 한다.
           onClick={onClickSubmitButton}
           text={"작성완료"}
           type={"POSITIVE"}
