@@ -4,10 +4,12 @@ import Button from "../components/Button";
 import Viewer from "../components/Viewer";
 import useDiary from "../hooks/useDiary";
 import { getStringedDate } from "../util/get-stringed-date";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Diary = () => {
   const params = useParams();
   const nav = useNavigate();
+  usePageTitle(`${params.id}번 일기`);
 
   // Diary 컴포넌트 마운트 전에는 curDiaryItem이 undefined임. 마운트 되고 나서 set함수로 인해 데이터가 들어가고 리렌더링.
   // 마운트 전에 useDiary를 호출했으니까 리턴값은 undefined. undefined에 대한 처리도 필요.
