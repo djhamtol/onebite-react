@@ -1,4 +1,4 @@
-import { getEmotionImage } from "../util/get-emotion-image.jsx";
+import { getEmotionImage } from "../util/get-emotion-image.js";
 import Button from "./Button";
 import "./DiaryItem.css";
 import { useNavigate } from "react-router-dom";

@@ -4,29 +4,15 @@ import Button from "../components/Button.jsx";
 import Editor from "../components/Editor.jsx";
 import { useContext, useEffect, useState } from "react";
 import { DiaryDispatchContext, DiaryStateContext } from "../App.jsx";
+import useDiary from "../hooks/useDiary.jsx";
 
 const Edit = () => {
   const params = useParams();
   const nav = useNavigate();
   const { onDelete, onUpdate } = useContext(DiaryDispatchContext);
-  const data = useContext(DiaryStateContext);
-  const [curDiaryItem, setCurDiaryItem] = useState();
 
-  useEffect(() => {
-    const currentDiaryItem = data.find(
-      (item) => String(item.id) === String(params.id),
-    );
-
-    if (!currentDiaryItem) {
-      window.alert("존재하지 않는 일기입니다.");
-      nav("/", { replace: true });
-    }
-
-    // 경고창 무시해도 되는데 신경쓰인다면 eslint rules 설정에 "react-hooks/set-state-in-effect": "off", 추가
-    // useEffect안에서 setState 호출시 정상 작동은 하지만, 성능 이슈나 무한 렌더링을 유발할 가능성이 있다는 경고
-    setCurDiaryItem(currentDiaryItem);
-  }, [params.id]); // 24년 11월에 useNavigate가 동기 -> 비동기로 바뀜
-
+  const curDiaryItem = useDiary(params.id);
+  
   const onClickDelete = () => {
     if (window.confirm("일기를 정말 삭제할까요?")) {
       onDelete(params.id);
@@ -78,6 +64,7 @@ const Edit = () => {
           <Button onClick={onClickDelete} text={"삭제하기"} type={"NEGATIVE"} />
         }
       />
+      {/* params.id를 이용해서 선택한 일기 데이터만 뽑은 다음, 초기 일기 데이터(initData) 세팅 되도록 넘겨주기 */}
       <Editor initData={curDiaryItem} onSubmit={onSubmit} />
     </div>
   );
